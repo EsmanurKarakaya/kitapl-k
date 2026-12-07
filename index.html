@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kitaplık — Okuduğum Kitaplar</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="ust">
+    <h1>📚 Kitaplık</h1>
+    <p class="alt-baslik">Okuduğum kitaplar ve kısa özetleri</p>
+    <div class="istatistik" id="istatistik"></div>
+  </header>
+
+  <main>
+    <div class="arac-cubugu">
+      <input id="arama" type="search" placeholder="Kitap veya yazar ara…" aria-label="Ara" />
+      <select id="tur" aria-label="Tür"></select>
+      <select id="sirala" aria-label="Sırala">
+        <option value="yeni">En son okunan</option>
+        <option value="puan">Puana göre</option>
+        <option value="baslik">Başlığa göre (A-Z)</option>
+        <option value="sayfa">Sayfa sayısına göre</option>
+      </select>
+    </div>
+
+    <section class="raf" id="raf"></section>
+    <p class="bos" id="bos" hidden>Aramana uyan kitap bulunamadı.</p>
+  </main>
+
+  <dialog id="detay">
+    <article id="detay-icerik"></article>
+    <form method="dialog"><button class="kapat" aria-label="Kapat">✕</button></form>
+  </dialog>
+
+  <script src="data/kitaplar.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
