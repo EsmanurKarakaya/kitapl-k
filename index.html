@@ -8,30 +8,99 @@
 </head>
 <body>
   <header class="ust">
+    <button id="tema" class="tema" aria-label="Temayı değiştir">🌓</button>
     <h1>📚 Kitaplık</h1>
     <p class="alt-baslik">Okuduğum kitaplar ve kısa özetleri</p>
     <div class="istatistik" id="istatistik"></div>
+
+    <div class="hedef">
+      <div class="hedef-ust">
+        <span id="hedef-metin"></span>
+        <label>Yıllık hedef <input id="hedef-input" type="number" min="1" max="500" /> kitap</label>
+      </div>
+      <div class="cubuk"><div id="hedef-bar"></div></div>
+      <div class="grafik" id="grafik" aria-label="Aylara göre okunan kitaplar"></div>
+    </div>
   </header>
 
-  <main>
-    <div class="arac-cubugu">
-      <input id="arama" type="search" placeholder="Kitap veya yazar ara…" aria-label="Ara" />
-      <select id="tur" aria-label="Tür"></select>
-      <select id="sirala" aria-label="Sırala">
-        <option value="yeni">En son okunan</option>
-        <option value="puan">Puana göre</option>
-        <option value="baslik">Başlığa göre (A-Z)</option>
-        <option value="sayfa">Sayfa sayısına göre</option>
-      </select>
-    </div>
+  <nav class="sekmeler">
+    <button class="aktif" data-sekme="kitaplar">Kitaplar</button>
+    <button data-sekme="okunacak">Okunacaklar</button>
+    <button data-sekme="alinti">Alıntılar</button>
+  </nav>
 
-    <section class="raf" id="raf"></section>
-    <p class="bos" id="bos" hidden>Aramana uyan kitap bulunamadı.</p>
+  <main>
+    <section id="kitaplar">
+      <div class="arac-cubugu">
+        <input id="arama" type="search" placeholder="Kitap veya yazar ara…" aria-label="Ara" />
+        <select id="tur" aria-label="Tür"></select>
+        <select id="sirala" aria-label="Sırala">
+          <option value="yeni">En son okunan</option>
+          <option value="puan">Puana göre</option>
+          <option value="baslik">Başlığa göre (A-Z)</option>
+          <option value="sayfa">Sayfa sayısına göre</option>
+        </select>
+        <select id="grupla" aria-label="Grupla">
+          <option value="">Gruplama yok</option>
+          <option value="yazar">Yazara göre grupla</option>
+        </select>
+        <label class="onay"><input id="favSadece" type="checkbox" /> ♥ Favoriler</label>
+        <button id="ekle-ac" class="birincil">+ Kitap ekle</button>
+      </div>
+      <div class="raf" id="raf"></div>
+      <p class="bos" id="bos" hidden>Aramana uyan kitap bulunamadı.</p>
+    </section>
+
+    <section id="okunacak" hidden>
+      <form class="satir-form" id="okunacak-form">
+        <input name="baslik" placeholder="Kitap adı" required />
+        <input name="yazar" placeholder="Yazar" required />
+        <button class="birincil">Listeye ekle</button>
+      </form>
+      <ul class="liste" id="okunacak-liste"></ul>
+    </section>
+
+    <section id="alinti" hidden>
+      <form class="satir-form" id="alinti-form">
+        <textarea name="metin" placeholder="Beğendiğin bir alıntı…" required rows="2"></textarea>
+        <input name="kaynak" list="kitap-listesi" placeholder="Kitap / yazar" />
+        <button class="birincil">Alıntı ekle</button>
+      </form>
+      <datalist id="kitap-listesi"></datalist>
+      <div id="alinti-liste"></div>
+    </section>
   </main>
 
   <dialog id="detay">
     <article id="detay-icerik"></article>
     <form method="dialog"><button class="kapat" aria-label="Kapat">✕</button></form>
+  </dialog>
+
+  <dialog id="ekle">
+    <form id="ekle-form" class="form-govde">
+      <h2>Kitap ekle</h2>
+      <input name="baslik" placeholder="Kitabın adı" required />
+      <input name="yazar" placeholder="Yazar" required />
+      <div class="iki">
+        <input name="tur" list="tur-listesi" placeholder="Tür" required />
+        <input name="sayfa" type="number" min="1" placeholder="Sayfa" required />
+      </div>
+      <datalist id="tur-listesi"></datalist>
+      <div class="iki">
+        <label>Bitiş tarihi <input name="bitis" type="date" required /></label>
+        <label>Puan <select name="puan"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
+      </div>
+      <div class="iki">
+        <label>Kapak rengi <input name="renk" type="color" value="#4a6a8a" /></label>
+        <input name="kapak" type="url" placeholder="Kapak görseli URL (isteğe bağlı)" />
+      </div>
+      <textarea name="ozet" rows="3" placeholder="Kısa özet" required></textarea>
+      <textarea name="notlar" rows="3" placeholder="Notların (her satıra bir not)"></textarea>
+      <div class="iki">
+        <button type="button" id="ekle-iptal">Vazgeç</button>
+        <button class="birincil">Kaydet</button>
+      </div>
+    </form>
   </dialog>
 
   <script src="data/kitaplar.js"></script>
